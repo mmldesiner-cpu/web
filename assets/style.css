@@ -95,6 +95,9 @@ section.s{padding:clamp(3.2rem,7vw,6.5rem) var(--pad)}
 .heart{position:absolute;top:.3rem;inset-inline-end:.3rem;z-index:1;width:2.75rem;height:2.75rem;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.55))}
 .heart[aria-pressed=true] svg{fill:var(--red);stroke:#fff}
 .heart.dark{position:static;color:#000;filter:none;border:1px solid #000;width:3rem;height:3rem}
+.card.ph .m{background:#fff;border:1px solid var(--line)}.card.ph .m>img{padding:.9rem .4rem;transition:transform .7s var(--ease)}.card.ph:hover .m>img{transform:scale(1.04)}
+.card.ph .heart{color:#000;filter:none}.card .no{color:var(--red);font-weight:500}.card.ph .off{position:static;display:inline-block;white-space:nowrap;background:none;padding:0;margin-inline-start:.5rem}
+.pmain:has(>img){background:#fff;border:1px solid var(--line)}.pmain>img{padding:1.2rem}.line .m:has(img){background:#fff}.thumbs button:has(img){background:#fff;border:1px solid var(--line)}
 /* box contents */
 .box{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(2rem,6vw,6rem);align-items:center}
 .vols{display:grid;gap:1.5rem}.vol{display:grid;gap:.35rem}.vol div{display:flex;justify-content:space-between;gap:1rem;color:#000}
