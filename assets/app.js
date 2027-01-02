@@ -146,7 +146,7 @@ const FX=[['M487 261C482 261 465 260 455 260C445 260 433 262 425 264C417 266 412
 const heroImg=()=>{const g=cat.pages,u=safeImg(g.heroImage),l=safeUrl(g.heroLink),p=P((g.heroLink||'').split('/product/')[1]);return`<div class="poster"><img class="amb" src="${u}" alt="" aria-hidden="true"><div class="pin"><div class="frame"><img src="${u}" alt="${esc(T(g.heroAlt))}" width="1080" height="1080" fetchpriority="high">${g.heroFx?`<svg viewBox="0 0 1080 1080" aria-hidden="true">${FX.map(([d,k])=>`<path d="${d}" pathLength="100" style="--k:${k}"/>`).join('')}<circle cx="537" cy="797" r="74"/></svg>${l?`<a class="hot" href="${l}" aria-label="${p?`${esc(T(p.name))} ${esc(p.num)}`:L('افتحي المنتج','Open product')}"></a>`:''}`:''}</div><div class="copy"><h1>${esc(T(g.heroTitle))}</h1><p>${esc(T(g.heroSub))}</p>${heroActs('light')}${p&&p.active?`<a class="pick" href="${l}">${tag(p.num)}<span><strong>${esc(T(p.name))}</strong>${priceHtml(p)}</span></a>`:''}</div></div></div>`};
 PG.home=()=>{const s=shades(),f=live().filter(p=>p.featured).slice(0,8),nw=live().filter(p=>p.isNew).slice(0,4),of=cat.offers.filter(offerOn),G=GROUPS(),rv=cat.reviews.filter(r=>r.ok).slice(-6).reverse();
 const hasImg=!!safeImg(cat.pages.heroImage),start=s.find(p=>p.num==='7.46')||s[0];
-const face={black:'2.0',brown:'5.4',blond:'8.3',copper:'7.46',red:'66.6'};
+const face={black:'2.0',brown:'4.37',blond:'9.3',copper:'7.46',red:'66.6'};
 return{ft:L('صبغة شعر ELEA (ايليا) في مصر | الدرجات والأسعار','ELEA Hair Color in Egypt | Shades and prices'),t:'',ds:L(`صبغة ايليا ELEA Colour & Care من الموقع الرسمي: ${s.length} درجة بالأرقام من الأسود إلى الأشقر الرمادي، مع كتالوج الألوان وطريقة الاستخدام وتوصيل داخل مصر.`,`ELEA Colour & Care from the official site: ${s.length} numbered shades from black to ash blond, with a shade catalogue, instructions and delivery in Egypt.`),ld:{'@context':'https://schema.org','@type':'WebSite',name:'ELEA Hair Color',alternateName:['ايليا','صبغة ايليا'],url:location.origin+BASE},h:`
 ${hasImg?heroImg():''}
 ${start?`<${hasImg?'section':'div'} class="hero ${hasImg?'try':''}"><canvas id="heroCv" aria-hidden="true"></canvas><div class="copy">${hasImg?`<h2>${L('جرّبي الدرجة على الشعر','Try a shade on the hair')}</h2><p>${L('اضغطي على أي رقم في الشريط وشاهدي اللون ينتقل من الجذور إلى الأطراف.','Tap any number in the strip and watch the colour move from root to tip.')}</p><div class="acts"><a class="btn ghost" href="#/shades">${L('افتحي دليل الدرجات','Open the shade guide')}</a></div>`:`<h1>${esc(T(cat.pages.heroTitle))}</h1><p>${esc(T(cat.pages.heroSub))}</p>${heroActs('ghost')}`}</div>
@@ -166,7 +166,7 @@ m(){if(!start)return;let cur=start;const v=hairView($('#heroCv'),{c:start.hex,mo
  const show=p=>{$('#now').href=url('#/product/'+p.id);$('#now').innerHTML=`${tag(p.num)}<div><strong>${esc(T(p.name))}</strong>${priceHtml(p)}</div>`};show(start);requestAnimationFrame(()=>{const r=$(".rail"),e=$(".rail [aria-pressed=true]");if(e)r.scrollLeft=e.offsetLeft-r.clientWidth/2+e.offsetWidth/2});
  A.hero=(e,el)=>{clearInterval(tm);pick(P(el.dataset.id),el)};
  const pick=(p,el)=>{if(p===cur)return;cur=p;v.to(p.hex);show(p);$$('.rail button').forEach(b=>b.setAttribute('aria-pressed',b===el));const r=$('.rail');if(r.scrollWidth>r.clientWidth)r.scrollTo({left:el.offsetLeft-r.clientWidth/2,behavior:'smooth'})};
- const seq=['8.3','4.62','4.0','44.26','8.1','7.46'];let i=0;const tm=calm.matches?0:setInterval(()=>{if(document.hidden||!heroSeen())return;const p=s.find(x=>x.num===seq[i++%seq.length]);const el=p&&$(`.rail [data-id="${p.id}"]`);if(el)pick(p,el)},5200);
+ const seq=['9.3','4.62','4.0','44.26','9.1','7.46'];let i=0;const tm=calm.matches?0:setInterval(()=>{if(document.hidden||!heroSeen())return;const p=s.find(x=>x.num===seq[i++%seq.length]);const el=p&&$(`.rail [data-id="${p.id}"]`);if(el)pick(p,el)},5200);
  off(()=>clearInterval(tm));watchVols()}}};
 const watchVols=()=>$$('.vols.wait').forEach(e=>{const io=new IntersectionObserver(x=>{if(x[0].isIntersecting){e.classList.remove('wait');io.disconnect()}},{threshold:.4});io.observe(e)});
 
@@ -175,7 +175,7 @@ let a=txt?search(txt):live();const top=Math.max(100,...live().map(priceOf));
 if(ty.length)a=a.filter(p=>ty.includes(p.type));if(gr.length)a=a.filter(p=>gr.includes(p.group)&&['color','max','men'].includes(p.type));if(max)a=a.filter(p=>priceOf(p)<=max);if(of)a=a.filter(p=>inOffer(of,p));
 a=[...a];if(sort==='low')a.sort((x,y)=>priceOf(x)-priceOf(y));if(sort==='high')a.sort((x,y)=>priceOf(y)-priceOf(x));if(sort==='new')a.sort((x,y)=>y.isNew-x.isNew);
 const chk=(n,o,sel)=>Object.entries(o).map(([k,t])=>`<label><input type="checkbox" name="${n}" value="${k}" ${sel.includes(k)?'checked':''}>${t}</label>`).join('');
-return{t:L('سعر صبغة ELEA (ايليا) في مصر','ELEA hair colour prices in Egypt'),ds:L('أسعار صبغة ايليا ELEA بكل أنواعها: علبة Colour & Care والحجم الكبير وصبغة الرجال وأطقم الأومبريه ومنتجات التفتيح. اختاري الدرجة واطلبي أونلاين.','Prices for every ELEA hair colour: Colour & Care, max size, men, ombre kits and lighteners. Choose a shade and order online.'),h:`<section class="s"><div class="sh"><h1>${of?esc(T(of.title)):L('أسعار صبغة ELEA (ايليا)','ELEA hair colour prices')}</h1></div><div class="shop"><form class="filters" data-live="filters"><div><h2>${L('ابحثي','Search')}</h2><input type="search" name="q" value="${esc(txt)}" placeholder="${L('رقم الدرجة أو اسمها','Shade number or name')}" aria-label="${L('بحث في المتجر','Search the shop')}"></div><div><h2>${L('النوع','Type')}</h2>${chk('type',TYPES(),ty)}</div><div><h2>${L('مجموعة اللون','Colour family')}</h2>${chk('group',GROUPS(),gr)}</div><div><h2>${L('السعر حتى','Price up to')} <output id="mx">${money(max||top)}</output></h2><input type="range" name="max" min="50" max="${top}" value="${max||top}" step="1" aria-label="${L('أقصى سعر','Maximum price')}"></div><a class="link" style="width:fit-content" href="#/shop">${L('امسحي الفلاتر','Clear filters')}</a></form>
+return{t:L('سعر صبغة ELEA (ايليا) في مصر','ELEA hair colour prices in Egypt'),ds:L('أسعار صبغة ايليا ELEA في مصر: درجات علبة Colour & Care وخط ARTISTO ومنتجات التفتيح ومصححات اللون. اختاري الدرجة واطلبي أونلاين.','Prices for ELEA hair colour in Egypt: Colour & Care, the ARTISTO line, lighteners and colour correctors. Choose a shade and order online.'),h:`<section class="s"><div class="sh"><h1>${of?esc(T(of.title)):L('أسعار صبغة ELEA (ايليا)','ELEA hair colour prices')}</h1></div><div class="shop"><form class="filters" data-live="filters"><div><h2>${L('ابحثي','Search')}</h2><input type="search" name="q" value="${esc(txt)}" placeholder="${L('رقم الدرجة أو اسمها','Shade number or name')}" aria-label="${L('بحث في المتجر','Search the shop')}"></div><div><h2>${L('النوع','Type')}</h2>${chk('type',Object.fromEntries(Object.entries(TYPES()).filter(([k])=>live().some(p=>p.type===k))),ty)}</div><div><h2>${L('مجموعة اللون','Colour family')}</h2>${chk('group',GROUPS(),gr)}</div><div><h2>${L('السعر حتى','Price up to')} <output id="mx">${money(max||top)}</output></h2><input type="range" name="max" min="50" max="${top}" value="${max||top}" step="1" aria-label="${L('أقصى سعر','Maximum price')}"></div><a class="link" style="width:fit-content" href="#/shop">${L('امسحي الفلاتر','Clear filters')}</a></form>
 <div><div class="topline"><span aria-live="polite">${nf(a.length)} ${L('منتج','products')}</span><div class="acts">${btn('filters',L('الفلاتر','Filters'),'ghost sm fbtn')}<select data-live="sort" aria-label="${L('الترتيب','Sort')}">${[['',L('الترتيب الافتراضي','Default order')],['low',L('الأقل سعرًا','Lowest price')],['high',L('الأعلى سعرًا','Highest price')],['new',L('الأحدث','Newest')]].map(([k,t])=>`<option value="${k}" ${k===sort?'selected':''}>${t}</option>`).join('')}</select></div></div>${a.length?grid(a):empty(L('لا توجد منتجات بهذه المواصفات','No products match'),L('وسّعي نطاق السعر أو أزيلي أحد الفلاتر.','Raise the price limit or remove a filter.'),`<a class="btn" href="#/shop">${L('امسحي الفلاتر','Clear filters')}</a>`)}</div></div></section>`,
 m(){const f=$('.filters');if(filtersOpen)f.classList.add('open');const go=()=>{const d=new FormData(f),u=new URLSearchParams();for(const k of['type','group']){const v=d.getAll(k);if(v.length)u.set(k,v.join())}if(d.get('q').trim())u.set('q',d.get('q').trim());if(+d.get('max')<top)u.set('max',d.get('max'));const s=$('[data-live=sort]').value;if(s)u.set('sort',s);if(of)u.set('offer',of.id);keep=true;goto('#/shop'+(u+''?'?'+u:''))};
 f.addEventListener('change',go);f.addEventListener('submit',e=>{e.preventDefault();go()});f.max.addEventListener('input',()=>$('#mx').textContent=money(f.max.value));$('[data-live=sort]').addEventListener('change',go)}}};
@@ -216,13 +216,13 @@ const pTitle=p=>/^(color|max)$/.test(p.type)?`${L('صبغة ايليا','ELEA')}
 const pDesc=p=>/^(color|max)$/.test(p.type)?L(`صبغة ايليا ELEA رقم ${p.num} ${T(p.name)}: النتيجة المتوقعة على شعرك ومحتويات العبوة وطريقة الاستخدام والتحذيرات، مع إمكانية الطلب أونلاين في مصر.`,`ELEA ${p.num} ${T(p.name)}: expected result, contents, instructions and warnings. Order online in Egypt.`):`${T(p.name)} ${L('من ELEA (ايليا)','by ELEA')}: ${descOf(p)}`;
 /* colour collections: one page per search intent */
 const has=(p,w)=>p.name.ar.includes(w);
-const COL=()=>({
+const COLS=()=>({
 'red-copper':{t:L('صبغة أحمر نحاسي وأحمر ماهوجني','Copper red and mahogany hair colour'),f:p=>/^(color|max)$/.test(p.type)&&/^(red|copper)$/.test(p.group)&&!has(p,'كستنائي'),post:'keep-colour',
  d:L('درجات صبغة ايليا ELEA الحمراء والنحاسية: أحمر نحاسي 7.46، أحمر كرزي 4.62، أحمر ماهوجني 5.56 وأحمر كثيف 66.6. اعرفي الفرق بينها واختاري الأنسب.','ELEA reds and coppers: 7.46 copper red, 4.62 cherry red, 5.56 mahogany and 66.6 intense red. See how they differ.'),
  b:L(`النحاسي يميل إلى البرتقالي الدافئ، والماهوجني يميل إلى البنفسجي، والأحمر الكثيف يقع بينهما بلون صريح.
 
 ## أي درجة تناسب شعري؟
-- على الشعر البني الداكن: ابدئي بـ 4.62 أحمر كرزي أو 4.56 ماهوجني بنفسجي، وتوقعي لمعة حمراء تظهر أكثر في الضوء
+- على الشعر البني الداكن: ابدئي بـ 4.62 أحمر كرزي أو 3.22 باذنجاني، وتوقعي لمعة حمراء تظهر أكثر في الضوء
 - على الشعر البني الفاتح والأشقر الداكن: 7.46 أحمر نحاسي أو 66.64 أحمر ناري يظهران أوضح
 - لمن تفضل لونًا هادئًا: 5.22 أحمر ماهوجني غامق
 
@@ -230,40 +230,38 @@ const COL=()=>({
 الأحمر والنحاسي يبهتان أسرع من البني عادة. اغسلي بماء فاتر وقللي عدد الغسلات في الأسبوع الأول.`,`Copper leans to warm orange and mahogany leans to violet. Intense red sits between them.
 
 ## Which one suits my hair?
-- On dark brown hair: start with 4.62 cherry red or 4.56 mahogany violet, and expect a red sheen that shows most in the light
+- On dark brown hair: start with 4.62 cherry red or 3.22 aubergine, and expect a red sheen that shows most in the light
 - On light brown and dark blond hair: 7.46 copper red and 66.64 magma red show more clearly
 - For something quieter: 5.22 dark mahogany
 
 ## How do I keep red bright?
 Reds and coppers usually fade faster than browns. Wash in lukewarm water, and less often in the first week.`)},
 'chestnut':{t:L('صبغة كستنائي فاتح وغامق','Light and dark chestnut hair colour'),f:p=>p.type==='color'&&has(p,'كستنائي'),post:'read-the-number',
- d:L('صبغة كستنائي من ايليا ELEA بأربع درجات: غامق 3.4، كستنائي 4.47، ذهبي 5.4 وفاتح 6.47. قارني بينها واعرفي أيها يظهر على لون شعرك.','ELEA chestnut in four shades: 3.4 dark, 4.47 chestnut, 5.4 golden and 6.47 light. Compare them for your hair.'),
+ d:L('صبغة كستنائي من ايليا ELEA بثلاث درجات: غامق 3.4، كستنائي 4.47 وفاتح 6.47. قارني بينها واعرفي أيها يظهر على لون شعرك.','ELEA chestnut in three shades: 3.4 dark, 4.47 chestnut and 6.47 light. Compare them for your hair.'),
  b:L(`الكستنائي بني فيه دفء نحاسي. كلما زاد الرقم الأول كان اللون أفتح والدفء أوضح.
 
-## الفرق بين الدرجات الأربع
+## الفرق بين الدرجات الثلاث
 - 3.4 كستنائي غامق: قريب من البني الغامق، ويظهر دفؤه في الشمس
 - 4.47 كستنائي: الدرجة الأساسية بعمق متوسط
-- 5.4 كستنائي ذهبي: أفتح وأدفأ، ويناسب الشعر البني الفاتح
-- 6.47 كستنائي فاتح: الأقرب إلى النحاسي
+- 6.47 كستنائي فاتح: الأفتح والأدفأ، ويناسب الشعر البني الفاتح
 
 ## هل يظهر على الشعر الأسود؟
 الكستنائي الفاتح لا يظهر بلونه الكامل على شعر أسود أو مصبوغ بلون غامق. اختاري 3.4 أو 4.47، أو فتّحي الشعر أولًا.`,`Chestnut is brown with copper warmth. The higher the first digit, the lighter the colour and the clearer the warmth.
 
-## How the four shades differ
+## How the three shades differ
 - 3.4 dark chestnut: close to dark brown, with warmth that shows in sunlight
 - 4.47 chestnut: the classic, at medium depth
-- 5.4 golden chestnut: lighter and warmer, good on light brown hair
-- 6.47 light chestnut: the closest to copper
+- 6.47 light chestnut: the lightest and warmest, good on light brown hair
 
 ## Does it show on black hair?
 Light chestnut will not show its full colour on black or dark coloured hair. Choose 3.4 or 4.47, or lighten first.`)},
 'ash-blond':{t:L('صبغة أشقر رمادي فاتح وغامق','Light and dark ash blond hair colour'),f:p=>p.type==='color'&&p.tone==='ash',post:'going-lighter',
- d:L('صبغة أشقر رمادي من ايليا ELEA بخمس درجات من 6.1 الغامق إلى 10.1 السوبر فاتح. اعرفي متى يحتاج شعرك إلى تفتيح قبل الأشقر الرمادي.','ELEA ash blond in five shades, from 6.1 dark to 10.1 super light. Learn when your hair needs lightening first.'),
- b:L(`الأشقر الرمادي بارد، وانعكاسه يهدّئ الاصفرار الذي يظهر بعد التفتيح. رقم الانعكاس فيه دائمًا 1، مثل 6.1 و8.1.
+ d:L('صبغة أشقر رمادي من ايليا ELEA بأربع درجات من 6.1 الغامق إلى 10.1 السوبر فاتح. اعرفي متى يحتاج شعرك إلى تفتيح قبل الأشقر الرمادي.','ELEA ash blond in four shades, from 6.1 dark to 10.1 super light. Learn when your hair needs lightening first.'),
+ b:L(`الأشقر الرمادي بارد، وانعكاسه يهدّئ الاصفرار الذي يظهر بعد التفتيح. رقم الانعكاس فيه دائمًا 1، مثل 6.1 و9.1.
 
 ## أي رقم أختار؟
 - 6.1 و7.1: أشقر رمادي غامق ومتوسط، للشعر البني الفاتح والأشقر الداكن
-- 8.1 و9.1: أشقر رمادي فاتح، للشعر الأشقر أو المفتّح
+- 9.1: أشقر رمادي فاتح جدًا، للشعر الأشقر أو المفتّح
 - 10.1: أفتح درجة، لشعر أشقر فاتح جدًا من الأساس
 
 ## الأشقر الرمادي على الشعر البني
@@ -271,25 +269,25 @@ Light chestnut will not show its full colour on black or dark coloured hair. Cho
 
 ## Which number should I choose?
 - 6.1 and 7.1: dark and medium ash blond, for light brown and dark blond hair
-- 8.1 and 9.1: light ash blond, for blond or lightened hair
+- 9.1: very light ash blond, for blond or lightened hair
 - 10.1: the lightest, for hair that is already very light blond
 
 ## Ash blond on brown hair
 Colour alone will not take dark brown or coloured hair to light ash blond. Lighten first, then use an ash shade to balance the yellow.`)},
 'brown':{t:L('صبغة بني فاتح وبني غامق','Light and dark brown hair colour'),f:p=>p.type==='color'&&p.group==='brown'&&!has(p,'كستنائي'),post:'cover-grey',
- d:L('درجات صبغة ايليا ELEA البنية: بني غامق 3.0، بني متوسط 4.0، بني فاتح 5.0 والدرجات الدافئة 4.37 و5.57. الأنسب لتغطية الشعر الأبيض.','ELEA browns: 3.0 dark, 4.0 medium, 5.0 light, and the warm 4.37 and 5.57. A good choice for covering grey.'),
+ d:L('درجات صبغة ايليا ELEA البنية: بني غامق 3.0، بني متوسط 4.0، بني فاتح 5.0 والدرجة الدافئة 4.37. الأنسب لتغطية الشعر الأبيض.','ELEA browns: 3.0 dark, 4.0 medium, 5.0 light, and the warm 4.37. A good choice for covering grey.'),
  b:L(`البني أسهل لون تبدئين به: قريب من لون الشعر الطبيعي لأغلبنا، ونمو الجذور معه أقل وضوحًا.
 
 ## طبيعي أم دافئ؟
 - الدرجات الطبيعية 3.0 و4.0 و5.0: لون متوازن بلا انعكاس، وهي الأنسب لتغطية الشعر الأبيض
-- 4.37 بني مخملي و5.57 بني فاتح ذهبي: فيهما دفء يظهر في الضوء
+- 4.37 بني مخملي: فيه دفء يظهر في الضوء
 
 ## بني فاتح على شعر غامق
 إذا كان شعرك أسود أو مصبوغًا بلون غامق فلن يظهر البني الفاتح كما في العينة. اختاري درجة قريبة من لونك، أو فتّحي الشعر أولًا.`,`Brown is the easiest place to start. It is close to most natural hair here, and regrowth is less obvious.
 
 ## Natural or warm?
 - The naturals 3.0, 4.0 and 5.0: balanced, with no reflect, and the best for covering grey
-- 4.37 velvet brown and 5.57 golden light brown: a warmth that shows in the light
+- 4.37 velvet brown: a warmth that shows in the light
 
 ## Light brown on dark hair
 On black or dark coloured hair, light brown will not match the swatch. Choose a shade near your own, or lighten first.`)},
@@ -312,6 +310,7 @@ Pick the one closest to your natural colour. If you are between two, start with 
 - Patch test 48 hours ahead, since facial skin is more sensitive than the scalp
 - Do not use on eyebrows or lashes
 - Keep to the time in the leaflet`)}});
+const COL=()=>Object.fromEntries(Object.entries(COLS()).filter(([,c])=>live().some(c.f)));
 const colLinks=()=>`<div class="chips">${Object.entries(COL()).map(([k,c])=>`<a class="chip" href="#/colour/${k}">${c.t}</a>`).join('')}</div>`;
 PG.colour=k=>{const C=COL();if(!Object.hasOwn(C,k))return PG.nf();const c=C[k],a=live().filter(c.f),po=cat.posts.find(x=>x.active&&x.id===c.post);return{t:`${c.t} ${L('من ELEA','by ELEA')}`,ds:c.d,ld:{'@context':'https://schema.org','@type':'CollectionPage',name:c.t,description:c.d},h:`<section class="s"><div class="sh"><h1>${c.t}</h1><p>${c.d}</p></div>${grid(a)}</section><section class="s mist"><div class="two" style="align-items:start"><div class="prose">${prose(c.b)}</div>${po?`<div>${postCard(po)}</div>`:''}</div></section><section class="s">${sh(L('ألوان أخرى','More colours'),more('#/shades',L('كتالوج الدرجات كاملًا','Full shade catalogue')))}${colLinks()}</section>`}};
 PG.product=id=>{const p=P(id);if(!p||!p.active)return PG.nf();const o=offerOf(p),rs=revsOf(id),im=p.images.filter(safeImg),avg=rs.length?Math.round(rs.reduce((s,r)=>s+r.stars,0)/rs.length):0;
@@ -394,7 +393,7 @@ A.cart=()=>{cartUI();$('#cart').showModal()};
 A.cq=(e,el)=>{const c=my.cart.find(x=>x.id===el.dataset.id),p=P(el.dataset.id),n=c.q+ +el.dataset.d;if(n>p.stock)return toast(L(`المتاح ${p.stock} فقط`,`Only ${p.stock} available`));if(n<1)my.cart=my.cart.filter(x=>x!==c);else c.q=n;afterCart()};
 A.cdel=(e,el)=>{my.cart=my.cart.filter(x=>x.id!==el.dataset.id);afterCart()};
 const afterCart=()=>{saveMy();cartUI();counts(true);if(here().startsWith('#/checkout')){keep=true;const o=$('#cart').open;route();if(o)A.cart()}};
-A.search=()=>{const d=$('#find');d.innerHTML=`<form class="sb" data-f="find" role="search">${ico('search')}<input type="search" name="q" placeholder="${L('رقم الدرجة أو اسمها، مثل 7.46','Shade number or name, such as 7.46')}" aria-label="${L('بحث','Search')}" autocomplete="off"><button type="button" class="x" data-a="close" aria-label="${L('إغلاق','Close')}">${ico('x')}</button></form><div id="fr" aria-live="polite"></div>`;d.showModal();const i=$('input',d);i.focus();i.addEventListener('input',()=>{const a=search(i.value).slice(0,8);$('#fr').innerHTML=i.value.trim()?a.length?grid(a):`<p>${L('لا توجد نتائج. جرّبي رقمًا مثل 5.4 أو اسمًا مثل كستنائي.','No results. Try a number such as 5.4, or a name such as chestnut.')}</p>`:'';paintAll()})};
+A.search=()=>{const d=$('#find');d.innerHTML=`<form class="sb" data-f="find" role="search">${ico('search')}<input type="search" name="q" placeholder="${L('رقم الدرجة أو اسمها، مثل 7.46','Shade number or name, such as 7.46')}" aria-label="${L('بحث','Search')}" autocomplete="off"><button type="button" class="x" data-a="close" aria-label="${L('إغلاق','Close')}">${ico('x')}</button></form><div id="fr" aria-live="polite"></div>`;d.showModal();const i=$('input',d);i.focus();i.addEventListener('input',()=>{const a=search(i.value).slice(0,8);$('#fr').innerHTML=i.value.trim()?a.length?grid(a):`<p>${L('لا توجد نتائج. جرّبي رقمًا مثل 4.47 أو اسمًا مثل كستنائي.','No results. Try a number such as 4.47, or a name such as chestnut.')}</p>`:'';paintAll()})};
 F.find=d=>goto('#/shop?q='+encodeURIComponent(d.q));
 const phoneOk=p=>/^01[0125]\d{8}$/.test(p);const phone=s=>{s=norm(s).replace(/[^\d]/g,'');return s.startsWith('20')&&s.length===12?s.slice(1):s.startsWith('0020')?s.slice(3):s};
 const fail=(f,m)=>{const e=$('.err',f);e.textContent=m;e.scrollIntoView({block:'nearest'})};
@@ -495,5 +494,5 @@ A.reset=()=>confirmDel(L('سيُحذف كل تعديل على المنتجات �
 const buildFile=()=>{const s=clone(cat);s.rev=Date.now();s.reviews=s.reviews.filter(r=>r.ok);return'/* ELEA catalogue. The dashboard exports a new copy of this file. */\nwindow.SEED='+JSON.stringify(s)+';\n'};
 A.publish=()=>{const u=URL.createObjectURL(new Blob([buildFile()],{type:'text/javascript'})),a=document.createElement('a');a.href=u;a.download='data.js';a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3);toast(L('تم تجهيز data.js','data.js is ready'))};
 /* Saved on this device earlier. Shop data comes from the site, unless the dashboard was used here: then keep those edits and add what is new. */
-function upgrade(c){catEdited=!!c.adm;if(c.base===SEED.rev){cat=c.cat;return}if(!c.adm&&c.base>3)return;catEdited=true;cat=c.cat;const g=cat.pages;for(const k of['heroImage','heroFx','heroLink','heroAlt'])if(c.base===1||/^data:/.test(g[k]))g[k]=clone(SEED.pages[k]);if(g.heroTitle.ar==='لون غني من الجذور حتى الأطراف')g.heroTitle=clone(SEED.pages.heroTitle);SEED.posts.forEach(q=>{const o=cat.posts.find(x=>x.id===q.id);if(o)o.title=clone(q.title);else cat.posts.unshift(clone(q))});SEED.products.forEach((q,i)=>{const o=P(q.id);if(!o)cat.products.splice(i,0,clone(q));else{if(!o.images.length)o.images=clone(q.images);for(const k of['num','name','hex','tone','featured','line'])if(q[k]!==undefined)o[k]=clone(q[k])}});saveCat()}
+function upgrade(c){catEdited=!!c.adm;if(c.base===SEED.rev){cat=c.cat;return}if(!c.adm&&c.base>3)return;catEdited=true;cat=c.cat;const g=cat.pages;for(const k of['heroImage','heroFx','heroLink','heroAlt'])if(c.base===1||/^data:/.test(g[k]))g[k]=clone(SEED.pages[k]);if(g.heroTitle.ar==='لون غني من الجذور حتى الأطراف')g.heroTitle=clone(SEED.pages.heroTitle);SEED.posts.forEach(q=>{const o=cat.posts.find(x=>x.id===q.id);if(o)o.title=clone(q.title);else cat.posts.unshift(clone(q))});SEED.products.forEach((q,i)=>{const o=P(q.id);if(!o)cat.products.splice(i,0,clone(q));else{if(!o.images.length)o.images=clone(q.images);for(const k of['active','num','name','hex','tone','featured','line'])if(q[k]!==undefined)o[k]=clone(q[k])}});saveCat()}
 (async()=>{await DB.open();const[c,m]=await Promise.all([DB.get('cat'),DB.get('my')]);if(c)upgrade(c);if(m)my={...my,...m};oldLink();shell();route();analytics();document.documentElement.dataset.ready=1})();
